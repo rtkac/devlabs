@@ -1,0 +1,9 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "home_page": "Domovská stránka",
+  "about_page": "O nás",
+  "example_message": "Vitajte vo svojej i18n aplikácii.",
+  "language_label": "Jazyk",
+  "current_locale": "Aktuálny jazyk: {locale}",
+  "learn_router": "Naučte sa Paraglide JS"
+}
