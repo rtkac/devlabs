@@ -13,5 +13,14 @@
     "builtin": true,
     "browser": true
   },
-  "ignorePatterns": ["src/routeTree.gen.ts", ".output", ".tanstack", "node_modules"]
+  "ignorePatterns": [
+    "src/routeTree.gen.ts",
+    ".output",
+    ".tanstack",
+    "node_modules",
+    ".agents",
+    ".claude/skills",
+    "public/assets",
+    ".taste-skill"
+  ]
 }

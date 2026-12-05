@@ -1,0 +1,27 @@
+[
+  {
+    "check": "moment-none",
+    "target": "(the page)",
+    "reason": "The owner asked to remove the sliding-panel section effect and show the section at rest, so the pages carry no dealt moment."
+  },
+  {
+    "check": "container-edges",
+    "target": "dialog.cookie",
+    "reason": "The cookie consent bar is a small fixed overlay the owner asked for; it floats above the page by design and is gone once the visitor chooses."
+  },
+  {
+    "check": "nav-covers",
+    "target": "dialog.cookie",
+    "reason": "The cookie consent bar is a small fixed overlay the owner asked for; it floats above the page by design and is gone once the visitor chooses."
+  },
+  {
+    "check": "collide",
+    "target": "dialog.cookie",
+    "reason": "The cookie consent bar is a small fixed overlay the owner asked for; it floats above the page by design and is gone once the visitor chooses."
+  },
+  {
+    "check": "neighbour",
+    "target": "#services",
+    "reason": "The owner asked to remove the empty space on phones, so Services is as tall as its content, not padded to two screens."
+  }
+]
