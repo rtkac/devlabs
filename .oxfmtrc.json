@@ -2,5 +2,15 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "semi": false,
   "singleQuote": true,
-  "ignorePatterns": ["src/routeTree.gen.ts", ".output", ".tanstack", "bun.lock", "node_modules"]
+  "ignorePatterns": [
+    "src/routeTree.gen.ts",
+    ".output",
+    ".tanstack",
+    "bun.lock",
+    "node_modules",
+    ".agents",
+    ".claude/skills",
+    "public/assets",
+    ".taste-skill"
+  ]
 }

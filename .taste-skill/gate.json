@@ -1,0 +1,303 @@
+{
+ "start": "2026-12-05T13:39:34.658Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-05T13:40:42.158Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-05T13:40:46.046Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://localhost:3055/",
+  "root": null,
+  "kind": null,
+  "category": null,
+  "primary": null,
+  "rounds": 3,
+  "start": "2026-12-05T13:39:34.658Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "fp": "6a424fba1b0caa91",
+ "page": "http://localhost:3055/",
+ "found": {
+  "fails": [
+   {
+    "check": "nav-covers",
+    "where": "dialog.cookie \"Consent to the use of cookies We would l\"",
+    "msg": "sits on top of the text \"Cookie settings\" while the page scrolls: part of the line shows beside it",
+    "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "nav-covers"
+    ],
+    "wheres": [
+     "dialog.cookie \"Consent to the use of cookies We would l\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (<meta name=\"site-kind\"> (<meta name=\"page-type\"> says software)) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "dialog.cookie \"Consent to the use of cookiesWe would li\"",
+    "msg": "a <dialog> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "dialog.cookie \"Consent to the use of cookiesWe would li\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "dialog.cookie \"Consent to the use of cookies We would l\"",
+    "msg": "at the end of the page the fixed bar covers \"© 2026 DevLabs s.r.o. All rights\": the page cannot scroll further, so it stays under the bar",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "dialog.cookie \"Consent to the use of cookies We would l\""
+    ]
+   },
+   {
+    "check": "neighbour",
+    "where": "#services section.section.ground-surface \"Services. Web, mobile and consul\"",
+    "msg": "framed, 250px of the footer shows",
+    "fix": "keep the next section's heading and picture out of this screen",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour"
+    ],
+    "wheres": [
+     "#services section.section.ground-surface \"Services. Web, mobile and consul\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-headings",
+    "where": "div.wrap > div.grid.services-grid > article.card.card--row:nth-of-type(3) > h3 \"Does software consultancy\"",
+    "msg": "\"Does software consultancy\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--split / section#services",
+    "msg": "uneven space at the edge of a band: 64px outside its edge, 117px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"email us\"",
+    "msg": "\"email us\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#services \"Services. Web, mobile and consultancy.\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#services / footer#contact",
+    "msg": "206px between these sections, +27% against the median 162px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui.ui-panel > ul.ui-checks__list > li.ui-check:nth-of-type(1) > span.ui-check__label \"What should it do?\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"What should it do?\"): drawn at a fraction of #47516a on #ffffff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-weight",
+    "where": "div.wrap > div.hero-text.grid > div.hero__media.span-6 > img \"hero-banner.jpg\"",
+    "msg": "a photograph is 3x or more wider than drawn on the phone, with no srcset: hero-banner.jpg is 1236px (272 KB) for a 342px frame; on a phone it arrives late and its frame shows only its ground until then",
+    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 64,
+   "layout": 3
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "nav-covers",
+   "where": "dialog.cookie \"Consent to the use of cookies We would l\"",
+   "msg": "sits on top of the text \"Cookie settings\" while the page scrolls: part of the line shows beside it",
+   "fix": "make the fixed nav one opaque band across the whole screen, or let it scroll away with the page",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "nav-covers"
+   ],
+   "wheres": [
+    "dialog.cookie \"Consent to the use of cookies We would l\""
+   ],
+   "reason": "The cookie consent bar is a small fixed overlay the owner asked for; it floats above the page by design and is gone once the visitor chooses."
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (<meta name=\"site-kind\"> (<meta name=\"page-type\"> says software)) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ],
+   "reason": "The owner asked to remove the sliding-panel section effect and show the section at rest, so the pages carry no dealt moment."
+  },
+  {
+   "check": "container-edges",
+   "where": "dialog.cookie \"Consent to the use of cookiesWe would li\"",
+   "msg": "a <dialog> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "dialog.cookie \"Consent to the use of cookiesWe would li\""
+   ],
+   "reason": "The cookie consent bar is a small fixed overlay the owner asked for; it floats above the page by design and is gone once the visitor chooses."
+  },
+  {
+   "check": "collide",
+   "where": "dialog.cookie \"Consent to the use of cookies We would l\"",
+   "msg": "at the end of the page the fixed bar covers \"© 2026 DevLabs s.r.o. All rights\": the page cannot scroll further, so it stays under the bar",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "dialog.cookie \"Consent to the use of cookies We would l\""
+   ],
+   "reason": "The cookie consent bar is a small fixed overlay the owner asked for; it floats above the page by design and is gone once the visitor chooses."
+  },
+  {
+   "check": "neighbour",
+   "where": "#services section.section.ground-surface \"Services. Web, mobile and consul\"",
+   "msg": "framed, 250px of the footer shows",
+   "fix": "keep the next section's heading and picture out of this screen",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour"
+   ],
+   "wheres": [
+    "#services section.section.ground-surface \"Services. Web, mobile and consul\""
+   ],
+   "reason": "The owner asked to remove the empty space on phones, so Services is as tall as its content, not padded to two screens."
+  }
+ ],
+ "warnCount": 8,
+ "at": "2026-12-05T13:40:42.159Z"
+}
