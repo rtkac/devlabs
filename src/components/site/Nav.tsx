@@ -1,7 +1,6 @@
-import { useLocation } from '@tanstack/react-router'
+import { Link, useLocation } from '@tanstack/react-router'
 
 import { company } from '#/config/company'
-import { home } from '#/lib/paths'
 import { m } from '#/paraglide/messages'
 import { getLocale, localizeHref, locales } from '#/paraglide/runtime'
 
@@ -19,7 +18,7 @@ function LangLinks() {
           href={localizeHref(pathname, { locale })}
           hrefLang={locale}
           lang={locale}
-          aria-current={locale === current ? 'true' : undefined}
+          aria-current={locale === current ? 'page' : undefined}
         >
           {locale.toUpperCase()}
         </a>
@@ -41,13 +40,18 @@ export function Nav() {
         <a className="skip-link" href="#top">
           {m.skip_to_content()}
         </a>
-        <Logo href={home('top')} />
+        <Logo />
         <nav className="nav__links" aria-label={m.nav_label()}>
           {links.map((l) => (
             <div className="nav__item" key={l.hash}>
-              <a className="nav__link" href={home(l.hash)}>
+              <Link
+                className="nav__link"
+                to="/"
+                hash={l.hash}
+                activeOptions={{ includeHash: true }}
+              >
                 {l.label}
-              </a>
+              </Link>
             </div>
           ))}
           <div className="nav__item nav__item--lang">

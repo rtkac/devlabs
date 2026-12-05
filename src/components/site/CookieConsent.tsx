@@ -1,6 +1,6 @@
+import { Link } from '@tanstack/react-router'
 import { useEffect, useState, useSyncExternalStore } from 'react'
 
-import { page } from '#/lib/paths'
 import { m } from '#/paraglide/messages'
 
 const KEY = 'devlabs-consent'
@@ -63,7 +63,7 @@ export function CookieConsent() {
     <dialog className="cookie" open aria-label={m.cookie_label()}>
       <h2 className="cookie__title">{m.cookie_title()}</h2>
       <p>
-        {m.cookie_text()} <a href={page('/privacy')}>{m.cookie_more()}</a>
+        {m.cookie_text()} <Link to="/privacy">{m.cookie_more()}</Link>
       </p>
       <div className="cookie__actions">
         <button type="button" className="btn btn--secondary" onClick={() => decide('denied')}>
