@@ -1,3 +1,5 @@
+import { Link } from '@tanstack/react-router'
+
 import { company } from '#/config/company'
 import { m } from '#/paraglide/messages'
 
@@ -19,12 +21,12 @@ export function LogoMark({ size = 28 }: { size?: number }) {
   )
 }
 
-export function Logo({ href }: { href: string }) {
+export function Logo() {
   return (
-    <a className="nav__logo" href={href} aria-label={m.logo_label()}>
+    <Link className="nav__logo" to="/" hash="top" aria-label={m.logo_label()}>
       <LogoMark />
       {company.brand}
-    </a>
+    </Link>
   )
 }
 

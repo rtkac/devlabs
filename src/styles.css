@@ -110,8 +110,14 @@
   display: inline-flex;
   gap: var(--s-1);
 }
-.nav__lang .nav__link[aria-current='true'] {
-  font-weight: 500;
+.nav__lang .nav__link:not([aria-current]),
+.nav__item--lang .nav__link:not([aria-current]) {
+  color: var(--p-muted);
+}
+.nav__lang .nav__link[aria-current],
+.nav__item--lang .nav__link[aria-current] {
+  color: var(--p-ink);
+  font-weight: 600;
 }
 /* language words: in the bar from 640px, inside the sheet below it */
 .nav__item--lang {
@@ -208,10 +214,13 @@
 }
 
 /* legal pages: a plain document, the h1 on the first screen */
-.legal {
+.legal,
+main#top > section.section.legal {
   --h: 1;
+  --hm: 1;
+  height: auto;
   min-height: 0;
-  padding-top: var(--s-7);
+  padding-top: calc(var(--nav) + var(--s-6));
   padding-bottom: var(--s-9);
 }
 .legal__doc {

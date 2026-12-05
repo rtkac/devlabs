@@ -1,25 +1,24 @@
 /**
  * Single source of truth for company details.
- * TODO: IČO, DIČ, the registry insert number and the phone are PLACEHOLDERS, replace them before launch.
  */
 export const company = {
   name: 'DevLabs s.r.o.',
   brand: 'DevLabs',
   founded: 2024,
-  ico: '12 345 678', // TODO: real IČO
-  dic: '1234567890', // TODO: real DIČ
-  street: 'Iľjušinova 12',
+  ico: '55 995 560',
+  dic: '2122209628',
+  street: 'Iľjušinova 1042/12',
   zip: '851 01',
-  city: 'Bratislava',
+  city: 'Bratislava - mestská časť Petržalka',
   country: 'Slovakia',
   registry: {
-    court: 'Bratislava I',
+    court: 'Bratislava III',
     section: 'Sro',
-    insert: '00000/B', // TODO: real insert number
+    insert: '175466/B',
   },
   email: 'info@devlabs.sk',
-  phone: '+421 900 000 000', // TODO: real phone
-  phoneHref: '+421900000000', // TODO: real phone
+  phone: '+421 908 393 290',
+  phoneHref: '+421908393290',
 } as const
 
 export const address = `${company.street}, ${company.zip} ${company.city}, ${company.country}`

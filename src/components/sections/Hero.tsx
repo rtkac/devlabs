@@ -1,5 +1,6 @@
 import { company } from '#/config/company'
-import { home } from '#/lib/paths'
+import { Link } from '@tanstack/react-router'
+
 import { m } from '#/paraglide/messages'
 
 import { Arrow } from '#/components/site/Mark'
@@ -18,9 +19,9 @@ export function Hero() {
                 {m.cta_main()}
                 <Arrow />
               </a>
-              <a className="btn btn--secondary" href={home('services')}>
+              <Link className="btn btn--secondary" to="/" hash="services">
                 {m.hero_cta_secondary()}
-              </a>
+              </Link>
             </div>
           </div>
           <div className="hero__media span-6 start-7">

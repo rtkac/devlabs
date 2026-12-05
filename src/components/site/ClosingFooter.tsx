@@ -1,5 +1,6 @@
 import { company } from '#/config/company'
-import { home, page } from '#/lib/paths'
+import { Link } from '@tanstack/react-router'
+
 import { m } from '#/paraglide/messages'
 
 import { COOKIE_SETTINGS_EVENT } from './CookieConsent'
@@ -29,7 +30,7 @@ export function ClosingFooter() {
         <div className="closing__links">
           <div className="grid">
             <div className="span-4 stack-4">
-              <Logo href={home('top')} />
+              <Logo />
               <p className="footer__lede">{m.footer_lede()}</p>
             </div>
             <div className="span-2 start-7 footer__col">
@@ -74,7 +75,7 @@ export function ClosingFooter() {
               <span>
                 &copy; {year} {company.name} {m.footer_rights()}
               </span>
-              <a href={page('/privacy')}>{m.footer_privacy()}</a>
+              <Link to="/privacy">{m.footer_privacy()}</Link>
               <button
                 type="button"
                 className="linklike"

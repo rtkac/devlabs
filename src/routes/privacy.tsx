@@ -5,7 +5,14 @@ import { address, company } from '#/config/company'
 import { m } from '#/paraglide/messages'
 
 export const Route = createFileRoute('/privacy')({
-  head: () => ({ meta: [{ title: `${m.privacy_title()}: ${company.brand}` }] }),
+  head: () => ({
+    meta: [
+      { title: m.privacy_title() },
+      { name: 'description', content: m.privacy_meta_description() },
+      { property: 'og:title', content: m.privacy_title() },
+      { property: 'og:description', content: m.privacy_meta_description() },
+    ],
+  }),
   component: Privacy,
 })
 
@@ -26,6 +33,7 @@ function Privacy() {
               email,
               phone: company.phone,
             }),
+            m.company_registry(company.registry),
           ],
         },
         {
@@ -34,16 +42,12 @@ function Privacy() {
           list: [m.privacy_s2_li1(), m.privacy_s2_li2(), m.privacy_s2_li3()],
         },
         { title: m.privacy_s3_title(), paras: [m.privacy_s3_p1()] },
-        {
-          title: m.privacy_s4_title(),
-          paras: [m.privacy_s4_p1()],
-          list: [m.privacy_s4_li1(), m.privacy_s4_li2()],
-        },
+        { title: m.privacy_s4_title(), paras: [m.privacy_s4_p1()] },
         { title: m.privacy_s5_title(), paras: [m.privacy_s5_p1()] },
         { title: m.privacy_s6_title(), paras: [m.privacy_s6_p1()] },
         { title: m.privacy_s7_title(), paras: [m.privacy_s7_p1()] },
-        { title: m.privacy_s8_title(), paras: [m.privacy_s8_p1({ email })] },
-        { title: m.privacy_s9_title(), paras: [m.privacy_s9_p1()] },
+        { title: m.privacy_need_title(), paras: [m.privacy_need_p1()] },
+        { title: m.privacy_s8_title(), paras: [m.privacy_s8_p1({ email, address })] },
       ]}
     />
   )
